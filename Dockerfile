@@ -8,7 +8,7 @@ ARG DIST_REL="trixie"
 
 RUN cd /tmp && \
     KASMVNC_V="$(wget -qO- https://api.github.com/repos/kasmtech/KasmVNC/releases/latest | grep tag_name | cut -d '"' -f4 | sed 's/v//g')" && \
-	wget -O /tmp/kasmvncserver.deb https://github.com/kasmtech/KasmVNC/releases/download/v${KASMVNC_V}/kasmvncserver_${DIST_REL}_${KASMVNC_V}_amd64.deb && \
+	wget -O /tmp/kasmvncserver.deb https://github.com/kasmtech/KasmVNC/releases/download/v${KASMVNC_V}/kasmvncserver_debian_${DIST_REL}_${KASMVNC_V}_amd64.deb && \
 	apt-get update && \
 	apt-get -y install /tmp/kasmvncserver.deb && \
 	sed -i '/pem_certificate: \/etc\/ssl\/certs\/ssl-cert-snakeoil.pem/ s/^/#/' /usr/share/kasmvnc/kasmvnc_defaults.yaml && \
